@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یاری هەورامی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6bffff 0%, #46d639 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            direction: rtl;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .game-title {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .player-info {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .player-x {
+            color: #e74c3c;
+        }
+        
+        .player-o {
+            color: #3498db;
+        }
+        
+        .current-player {
+            color: #2ecc71;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 300px;
+            background: #34495e;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .cell {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cell:hover:not(.taken) {
+            background: #ecf0f1;
+            transform: scale(1.05);
+        }
+        
+        .cell.taken {
+            cursor: not-allowed;
+        }
+        
+        .cell.x {
+            color: #e74c3c;
+            background: #fdf2f2;
+        }
+        
+        .cell.o {
+            color: #3498db;
+            background: #f2f8fd;
+        }
+        
+        .winning-cell {
+            background: #2ecc71 !important;
+            color: white !important;
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .game-result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+        
+        .winner {
+            color: #2ecc71;
+        }
+        
+        .draw {
+            color: #f39c12;
+        }
+        
+        .controls {
+            margin-top: 25px;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(45deg, #48ec48, #48ec48);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+
+         .reset-btn2 {
+            background: linear-gradient(45deg, #ff5031, #ff5031);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .reset-btn2:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+
+
+
+        .zhiwar {
+            background: linear-gradient(45deg, #e5ff00, #0077ff);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .zhiwar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 245, 255, 0.4);
+        }
+        
+        .score-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .score-item {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .score-x {
+            background: #fdf2f2;
+            color: #e74c3c;
+        }
+        
+        .score-draw {
+            background: #fef9e7;
+            color: #f39c12;
+        }
+        
+        .score-o {
+            background: #f2f8fd;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">یاری هەورامی</h1>
+        
+
+        <div class="current-player" id="currentPlayer">
+                نۆبەی یاریکەر X
+        </div>
+        
+        <div class="game-board" id="gameBoard">
+            <button class="cell" onclick="makeMove(0)"></button>
+            <button class="cell" onclick="makeMove(1)"></button>
+            <button class="cell" onclick="makeMove(2)"></button>
+            <button class="cell" onclick="makeMove(3)"></button>
+            <button class="cell" onclick="makeMove(4)"></button>
+            <button class="cell" onclick="makeMove(5)"></button>
+            <button class="cell" onclick="makeMove(6)"></button>
+            <button class="cell" onclick="makeMove(7)"></button>
+            <button class="cell" onclick="makeMove(8)"></button>
+        </div>
+        
+        <div class="game-result" id="gameResult"></div>
+        
+        <div class="score-board">
+            <div class="score-item score-x">
+                <div>یاریکەری X</div>
+                <div id="scoreX">0</div>
+            </div>
+            <div class="score-item score-draw">
+                <div>یەکسان</div>
+                <div id="scoreDraw">0</div>
+            </div>
+            <div class="score-item score-o">
+                <div>یاریکەری O</div>
+                <div id="scoreO">0</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" onclick="resetGame()">یاری نوێ</button>
+            <button class="reset-btn2"   onclick="resetScore()">سڕینەوەی خاڵەکان</button>
+            
+            <br><br>
+          <a href="https://zhiwarhawrami0.github.io/zhiwar/" class="zhiwar  "> پەیوەندی بکە</a>
+        </div>
+
+       
+    </div>
+
+    <script>
+        let gameState = {
+            board: ['', '', '', '', '', '', '', '', ''],
+            currentPlayer: 'X',
+            gameActive: true,
+            scores: {
+                X: 0,
+                O: 0,
+                draw: 0
+            }
+        };
+        
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6] // Diagonals
+        ];
+        
+        function makeMove(cellIndex) {
+            const cells = document.querySelectorAll('.cell');
+            const cell = cells[cellIndex];
+            
+            if (gameState.board[cellIndex] !== '' || !gameState.gameActive) {
+                return;
+            }
+            
+            // Make the move
+            gameState.board[cellIndex] = gameState.currentPlayer;
+            cell.textContent = gameState.currentPlayer;
+            cell.classList.add('taken');
+            cell.classList.add(gameState.currentPlayer.toLowerCase());
+            
+            // Check for win
+            if (checkWin()) {
+                return;
+            }
+            
+            // Check for draw
+            if (checkDraw()) {
+                return;
+            }
+            
+            // Switch player
+            gameState.currentPlayer = gameState.currentPlayer === 'X' ? 'O' : 'X';
+            updateCurrentPlayerDisplay();
+        }
+        
+        function checkWin() {
+            const cells = document.querySelectorAll('.cell');
+            
+            for (let condition of winningConditions) {
+                const [a, b, c] = condition;
+                if (gameState.board[a] && 
+                    gameState.board[a] === gameState.board[b] &&gameState.board[a] === gameState.board[c]) {
+                    
+                    // Highlight winning cells
+                    cells[a].classList.add('winning-cell');
+                    cells[b].classList.add('winning-cell');
+                    cells[c].classList.add('winning-cell');
+                    
+                    // Game over
+                    gameState.gameActive = false;
+                    gameState.scores[gameState.currentPlayer]++;
+                    updateScoreDisplay();
+                    
+                    document.getElementById('gameResult').innerHTML = 
+                        `<div class="winner">🎉👏 یاریکەری ${gameState.currentPlayer} بردییەوە!</div>`;
+                    document.getElementById('currentPlayer').textContent = '';
+                    
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        function checkDraw() {
+            if (!gameState.board.includes('')) {
+                gameState.gameActive = false;
+                gameState.scores.draw++;
+                updateScoreDisplay();
+                
+                document.getElementById('gameResult').innerHTML = 
+                    '<div class="draw">🤝 یاریەکە یەکسان بوو!</div>';
+                document.getElementById('currentPlayer').textContent = '';
+                
+                return true;
+            }
+            return false;
+        }
+        
+        function updateCurrentPlayerDisplay() {
+            if (gameState.gameActive) {
+                const playerColor = gameState.currentPlayer === 'X' ? '#e74c3c' : '#3498db';
+                document.getElementById('currentPlayer').innerHTML = 
+                    `نۆبەی یاریکەر <span style="color: ${playerColor}">${gameState.currentPlayer}</span>`;
+            }
+        }
+        
+        function updateScoreDisplay() {
+            document.getElementById('scoreX').textContent = gameState.scores.X;
+            document.getElementById('scoreO').textContent = gameState.scores.O;
+            document.getElementById('scoreDraw').textContent = gameState.scores.draw;
+        }
+        
+        function resetGame() {
+            gameState.board = ['', '', '', '', '', '', '', '', ''];
+            gameState.currentPlayer = 'X';
+            gameState.gameActive = true;
+            
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('taken', 'x', 'o', 'winning-cell');
+            });
+            
+            document.getElementById('gameResult').innerHTML = '';
+            updateCurrentPlayerDisplay();
+        }
+        
+        function resetScore() {
+            gameState.scores = { X: 0, O: 0, draw: 0 };
+            updateScoreDisplay();
+            resetGame();
+        }
+        
+        // Initialize game
+        updateCurrentPlayerDisplay();
+        updateScoreDisplay();
+        
+        // Add some fun animations when page loads
+        setTimeout(() => {
+            document.querySelector('.game-container').style.animation = 'fadeIn 0.5s ease-in-out';
+        }, 100);
+    </script>
+</body>
+</html>
